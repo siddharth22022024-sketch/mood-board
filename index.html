@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>DAY 03 // POCKET SOUNDTRACK</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;user-select:none}
+body{background:#040711;color:#e2e8f0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.wrap{width:100%;max-width:410px;background:rgba(13,20,38,.94);border:1px solid rgba(56,189,248,.3);border-radius:22px;padding:24px 20px;box-shadow:0 0 40px rgba(56,189,248,.12)}
+.badge{display:inline-block;font-size:10px;letter-spacing:2px;color:#38bdf8;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);padding:4px 10px;border-radius:20px;margin-bottom:10px}
+h1{font-size:20px;color:#fff;letter-spacing:.5px;margin-bottom:4px}
+.sub{font-size:12px;color:#94a3b8;margin-bottom:20px}
+
+.viz{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:46px;background:#03060c;border:1px solid #1e293b;border-radius:14px;padding:10px;margin-bottom:18px}
+.bar{width:6px;height:8px;background:linear-gradient(180deg,#f472b6,#38bdf8);border-radius:4px;transition:height .15s ease}
+.playing .bar{animation:bounce .55s infinite ease-in-out alternate}
+.playing .bar:nth-child(2){animation-delay:.1s}.playing .bar:nth-child(3){animation-delay:.25s}
+.playing .bar:nth-child(4){animation-delay:.05s}.playing .bar:nth-child(5){animation-delay:.3s}
+.playing .bar:nth-child(6){animation-delay:.15s}.playing .bar:nth-child(7){animation-delay:.2s}
+.playing .bar:nth-child(8){animation-delay:.35s}.playing .bar:nth-child(9){animation-delay:.12s}
+@keyframes bounce{0%{height:6px}100%{height:28px}}
+
+.pad{width:100%;background:#0b1222;border:1px solid #1e293b;border-radius:16px;padding:16px;margin-bottom:12px;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:all .2s ease}
+.pad:active{transform:scale(.98)}
+.pad.active{border-color:#f472b6;background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(244,114,182,.14));box-shadow:0 0 20px rgba(244,114,182,.18)}
+.p-tag{font-size:9.5px;letter-spacing:1.5px;color:#38bdf8;font-weight:700;margin-bottom:3px}
+.pad.active .p-tag{color:#f472b6}
+.p-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:3px}
+.p-desc{font-size:11.5px;color:#94a3b8}
+.icon{width:36px;height:36px;border-radius:50%;background:rgba(56,189,248,.15);color:#38bdf8;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;margin-left:12px}
+.pad.active .icon{background:#f472b6;color:#fff}
+
+.note{margin-top:16px;font-size:11.5px;color:#cbd5e1;background:rgba(255,255,255,.03);border-radius:12px;padding:12px;line-height:1.5;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="badge">DAY 03 OF 15 // CUSTOM AUDIO</div>
+  <h1>YOUR 3-MOOD SOUNDBOARD</h1>
+  <div class="sub">Custom-made tracks for whatever mood you're in today.</div>
+
+  <div class="viz" id="viz">
+    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+  </div>
+
+  <button class="pad" onclick="toggle(0,this)">
+    <div>
+      <div class="p-tag">MODE 01 // CHILL</div>
+      <div class="p-title">Late-Night Overthinking</div>
+      <div class="p-desc">Tap when your brain won't turn off at 1 AM.</div>
+    </div>
+    <div class="icon" id="ic0">▶</div>
+  </button>
+
+  <button class="pad" onclick="toggle(1,this)">
+    <div>
+      <div class="p-tag">MODE 02 // CONFIDENCE</div>
+      <div class="p-title">Main Character Walk</div>
+      <div class="p-desc">Play this while walking into college like you own it.</div>
+    </div>
+    <div class="icon" id="ic1">▶</div>
+  </button>
+
+  <button class="pad" onclick="toggle(2,this)">
+    <div>
+      <div class="p-tag">MODE 03 // ENERGY</div>
+      <div class="p-title">Pure Chaos Mode</div>
+      <div class="p-desc">For when you're hyper and ready to annoy me.</div>
+    </div>
+    <div class="icon" id="ic2">▶</div>
+  </button>
+
+  <div class="note" id="note">Tap any mood pad above to play your custom soundtrack.</div>
+</div>
+
+<script>
+const tracks=[new Audio('latenight.mp3'),new Audio('mainchar.mp3'),new Audio('chaos.mp3')];
+tracks.forEach(t=>t.loop=true);
+let cur=-1;
+
+function toggle(i,btn){
+  tracks.forEach((t,idx)=>{
+    if(idx!==i){t.pause();t.currentTime=0;document.getElementById('ic'+idx).textContent='▶';}
+  });
+  document.querySelectorAll('.pad').forEach(p=>p.classList.remove('active'));
+  const viz=document.getElementById('viz');
+
+  if(cur===i && !tracks[i].paused){
+    tracks[i].pause();
+    document.getElementById('ic'+i).textContent='▶';
+    viz.classList.remove('playing');
+    cur=-1;
+  }else{
+    tracks[i].play();
+    btn.classList.add('active');
+    document.getElementById('ic'+i).textContent='❚❚';
+    viz.classList.add('playing');
+    cur=i;
+  }
+}
+</script>
+</body>
+</html>
